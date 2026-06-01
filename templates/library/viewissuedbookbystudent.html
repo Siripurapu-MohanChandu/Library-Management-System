@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="My Issued Books - Library Management System">
+<title>My Books · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 50% at 50% 10%, rgba(99,102,241,0.1) 0%, transparent 60%); }
+.page-wrap { padding: 6.5rem 1.5rem 3rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.page-header { margin-bottom: 2rem; }
+.page-back { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.page-back:hover { color: #a5b4fc; }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+.page-sub { color: rgba(255,255,255,0.45); font-size: 0.875rem; }
+.two-table-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.table-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; animation: fadeUp 0.5s ease both; overflow-x: auto; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.table-section-title { padding: 1rem 1.25rem; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(99,102,241,0.08); }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { padding: 0.85rem 1rem; font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.07em; text-align: left; background: rgba(99,102,241,0.08); border-bottom: 1px solid rgba(255,255,255,0.07); white-space: nowrap; }
+.data-table td { padding: 0.8rem 1rem; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); vertical-align: middle; }
+.data-table tbody tr:hover { background: rgba(99,102,241,0.06); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.status-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.65rem; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+.status-issued { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.25); color: #fcd34d; }
+.status-returned { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+.fine-badge { display: inline-flex; padding: 0.18rem 0.55rem; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 6px; color: #fca5a5; font-size: 0.75rem; font-weight: 600; }
+.no-fine { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+.return-btn { padding: 0.3rem 0.8rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border: none; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.25s ease; box-shadow: 0 3px 10px rgba(99,102,241,0.35); }
+.return-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 15px rgba(99,102,241,0.5); }
+.branch-badge { display: inline-flex; padding: 0.18rem 0.55rem; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); border-radius: 5px; color: #a5b4fc; font-size: 0.72rem; font-weight: 600; }
+.enrollment-code { font-family: 'Courier New', monospace; font-size: 0.78rem; background: rgba(255,255,255,0.07); padding: 0.15rem 0.45rem; border-radius: 4px; }
+.empty-state { padding: 3.5rem 2rem; text-align: center; color: rgba(255,255,255,0.35); }
+.empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+@media(max-width: 900px) { .two-table-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbarstudent.html" %}
+<div class="page-wrap">
+    <div class="page-header">
+        <a href="studentafterlogin" class="page-back">← Dashboard</a>
+        <h1 class="page-title">📋 My Issued Books</h1>
+        <p class="page-sub">Your current and past library books</p>
+    </div>
+
+    {% if li1 %}
+    <div class="two-table-grid">
+        <!-- Book & Student Info -->
+        <div class="table-wrap">
+            <div class="table-section-title">Book & Student Details</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Enrollment</th>
+                        <th>Branch</th>
+                        <th>Book</th>
+                        <th>Author</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in li1 %}
+                    <tr>
+                        <td>{{ t.0 }}</td>
+                        <td><span class="enrollment-code">{{ t.1 }}</span></td>
+                        <td><span class="branch-badge">{{ t.2 }}</span></td>
+                        <td style="font-weight:600;">{{ t.3 }}</td>
+                        <td>{{ t.4 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Issue Info -->
+        <div class="table-wrap">
+            <div class="table-section-title">Issue Details & Status</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Issue Date</th>
+                        <th>Expiry Date</th>
+                        <th>Fine</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in li2 %}
+                    <tr>
+                        <td>{{ t.0 }}</td>
+                        <td>{{ t.1 }}</td>
+                        <td>
+                            {% if t.3 == "Returned" %}
+                            <span class="no-fine">No Fine</span>
+                            {% else %}
+                            <span class="fine-badge">₹{{ t.2 }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if t.3 == "Returned" %}
+                            <span class="status-badge status-returned">✓ Returned</span>
+                            {% else %}
+                            <span class="status-badge status-issued">⏳ Issued</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if t.3 == "Issued" %}
+                            <button onclick="location.href='{% url 'returnbook' t.4 %}'" type="button" class="return-btn" id="return-btn-{{ t.4 }}">Return</button>
+                            {% else %}
+                            <span style="color:rgba(255,255,255,0.2);font-size:0.8rem;">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="table-wrap">
+        <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>No books issued to you yet.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

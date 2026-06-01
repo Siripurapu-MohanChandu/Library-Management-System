@@ -1,0 +1,103 @@
+{% load static %}
+<nav class="lms-navbar" id="mainNav">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <div class="brand-icon">📚</div>
+            <span>LibraryMS</span>
+        </a>
+        <button class="nav-toggler" id="navToggler" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+            <a href="/adminclick" class="nav-link">Admin</a>
+            <a href="/studentclick" class="nav-link">Student</a>
+        </div>
+    </div>
+</nav>
+<style>
+.lms-navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: rgba(10, 10, 20, 0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+    padding: 0 1.5rem; height: 65px;
+    display: flex; align-items: center;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+.lms-navbar.scrolled {
+    background: rgba(5, 5, 15, 0.97);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+.nav-container {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+}
+.nav-brand {
+    display: flex; align-items: center; gap: 0.6rem;
+    text-decoration: none; color: #fff; font-weight: 700; font-size: 1.2rem;
+    flex-shrink: 0;
+}
+.brand-icon {
+    font-size: 1.4rem; background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 8px; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+}
+.nav-brand span {
+    background: linear-gradient(135deg, #a5b4fc, #c4b5fd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+.nav-link {
+    color: rgba(255,255,255,0.7) !important;
+    text-decoration: none; padding: 0.45rem 1rem;
+    border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+    transition: all 0.25s ease; white-space: nowrap;
+}
+.nav-link:hover, .nav-link.active { color: #fff !important; background: rgba(99,102,241,0.15); }
+.nav-link.active { color: #a5b4fc !important; }
+.nav-toggler {
+    display: none; flex-direction: column; justify-content: center; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 6px;
+    border-radius: 8px; transition: background 0.2s;
+}
+.nav-toggler:hover { background: rgba(99,102,241,0.15); }
+.nav-toggler span {
+    display: block; width: 22px; height: 2px;
+    background: #fff; border-radius: 2px; transition: all 0.3s ease; transform-origin: center;
+}
+.nav-toggler.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggler.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggler.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media(max-width: 768px) {
+    .nav-toggler { display: flex; }
+    .nav-links {
+        display: none; flex-direction: column; align-items: stretch; gap: 0.25rem;
+        position: absolute; top: 65px; left: -1.5rem; right: -1.5rem;
+        background: rgba(8,8,22,0.99); padding: 1rem 1.25rem 1.5rem;
+        border-bottom: 1px solid rgba(99,102,241,0.2);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .nav-links.open { display: flex; }
+    .nav-link { padding: 0.65rem 0.9rem; width: 100%; }
+}
+</style>
+<script>
+(function(){
+    var nav     = document.getElementById('mainNav');
+    var toggler = document.getElementById('navToggler');
+    var links   = document.getElementById('navLinks');
+    window.addEventListener('scroll', function(){
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+    toggler.addEventListener('click', function(){
+        var isOpen = links.classList.toggle('open');
+        toggler.classList.toggle('open', isOpen);
+        toggler.setAttribute('aria-expanded', isOpen);
+    });
+})();
+</script>

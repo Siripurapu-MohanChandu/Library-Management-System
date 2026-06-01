@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Issued Books - Library Management System">
+<title>Issued Books · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 50% at 50% 10%, rgba(99,102,241,0.1) 0%, transparent 60%); }
+.page-wrap { padding: 6.5rem 1.5rem 3rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.page-header { margin-bottom: 2rem; }
+.page-back { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.page-back:hover { color: #a5b4fc; }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+.page-sub { color: rgba(255,255,255,0.45); font-size: 0.875rem; }
+.table-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; animation: fadeUp 0.5s ease both; overflow-x: auto; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.data-table { width: 100%; border-collapse: collapse; min-width: 750px; }
+.data-table thead { background: rgba(99,102,241,0.12); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.data-table th { padding: 1rem 1.25rem; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; text-align: left; white-space: nowrap; }
+.data-table td { padding: 0.85rem 1.25rem; font-size: 0.875rem; border-bottom: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); }
+.data-table tbody tr:hover { background: rgba(99,102,241,0.06); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.status-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+.status-issued { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.25); color: #fcd34d; }
+.status-returned { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+.fine-badge { display: inline-flex; padding: 0.2rem 0.6rem; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 6px; color: #fca5a5; font-size: 0.78rem; font-weight: 600; }
+.no-fine { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+.empty-state { padding: 4rem 2rem; text-align: center; color: rgba(255,255,255,0.35); }
+.empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbaradmin.html" %}
+<div class="page-wrap">
+    <div class="page-header">
+        <a href="adminafterlogin" class="page-back">← Dashboard</a>
+        <h1 class="page-title">📋 Issued Books</h1>
+        <p class="page-sub">All books currently issued to students</p>
+    </div>
+
+    {% if li %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Enrollment</th>
+                    <th>Book Name</th>
+                    <th>Author</th>
+                    <th>Issue Date</th>
+                    <th>Expiry Date</th>
+                    <th>Fine</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in li %}
+                <tr>
+                    <td>{{ t.0 }}</td>
+                    <td><code style="background:rgba(255,255,255,0.07);padding:0.15rem 0.45rem;border-radius:4px;font-size:0.78rem;">{{ t.1 }}</code></td>
+                    <td style="font-weight:600;">{{ t.2 }}</td>
+                    <td>{{ t.3 }}</td>
+                    <td>{{ t.4 }}</td>
+                    <td>{{ t.5 }}</td>
+                    <td>
+                        {% if t.7 == "Returned" %}
+                        <span class="no-fine">No Fine</span>
+                        {% else %}
+                        <span class="fine-badge">₹{{ t.6 }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if t.7 == "Returned" %}
+                        <span class="status-badge status-returned">✓ Returned</span>
+                        {% else %}
+                        <span class="status-badge status-issued">⏳ Issued</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="table-wrap">
+        <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>No books have been issued yet.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contact Us - Library Management System">
+<title>Contact Us · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 30% 40%, rgba(99,102,241,0.12) 0%, transparent 60%); }
+.page-wrap { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 6.5rem 1.5rem 3rem; position: relative; z-index: 1; }
+.form-container { width: 100%; max-width: 500px; }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.3rem; }
+.page-sub { color: rgba(255,255,255,0.45); font-size: 0.875rem; margin-bottom: 2rem; }
+.form-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 2rem; box-shadow: 0 30px 80px rgba(0,0,0,0.4); animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label, .form-group label * { display: block; font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+input[type="text"], input[type="email"], textarea { width: 100%; padding: 0.75rem 1rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #e2e8f0; font-size: 0.9rem; font-family: 'Inter', sans-serif; transition: all 0.25s ease; outline: none; }
+textarea { min-height: 120px; resize: vertical; }
+input:focus, textarea:focus { border-color: rgba(99,102,241,0.6); background: rgba(99,102,241,0.08); box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+.submit-btn { width: 100%; padding: 0.85rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 20px rgba(99,102,241,0.4); margin-top: 0.25rem; font-family: 'Inter', sans-serif; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.5); }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbar.html" %}
+<div class="page-wrap">
+    <div class="form-container">
+        <h1 class="page-title">💬 Contact Us</h1>
+        <p class="page-sub">Have a question? We'd love to hear from you.</p>
+        <div class="form-card">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label_tag }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button type="submit" class="submit-btn" id="contact-submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,274 @@
+{% load static %}
+<nav class="lms-navbar" id="mainNav">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <div class="brand-icon">📚</div>
+            <span>LibraryMS</span>
+        </a>
+        <button class="nav-toggler" id="navToggler" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-link">Home</a>
+
+            <div class="nav-dropdown" id="dd-books">
+                <button class="nav-link dd-btn" aria-haspopup="true" aria-expanded="false" data-dd="dd-books">
+                    Books
+                    <svg class="dd-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 6,8 10,4"/></svg>
+                </button>
+                <div class="dropdown-panel" role="menu">
+                    <a href="addbook" class="dropdown-item" role="menuitem">➕ Add Book</a>
+                    <a href="viewbook" class="dropdown-item" role="menuitem">📖 View Books</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown" id="dd-issues">
+                <button class="nav-link dd-btn" aria-haspopup="true" aria-expanded="false" data-dd="dd-issues">
+                    Issues
+                    <svg class="dd-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 6,8 10,4"/></svg>
+                </button>
+                <div class="dropdown-panel" role="menu">
+                    <a href="issuebook" class="dropdown-item" role="menuitem">📤 Issue New Book</a>
+                    <a href="viewissuedbook" class="dropdown-item" role="menuitem">📋 View Issued Books</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown" id="dd-students">
+                <button class="nav-link dd-btn" aria-haspopup="true" aria-expanded="false" data-dd="dd-students">
+                    Students
+                    <svg class="dd-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 6,8 10,4"/></svg>
+                </button>
+                <div class="dropdown-panel" role="menu">
+                    <a href="viewstudent" class="dropdown-item" role="menuitem">👥 View Students</a>
+                </div>
+            </div>
+
+            <a href="logout" class="nav-logout-btn">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<style>
+* { box-sizing: border-box; }
+.lms-navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: rgba(10, 10, 20, 0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+    padding: 0 1.5rem; height: 65px; display: flex; align-items: center;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+.lms-navbar.scrolled {
+    background: rgba(5, 5, 15, 0.97);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+.nav-container {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+}
+.nav-brand {
+    display: flex; align-items: center; gap: 0.6rem;
+    text-decoration: none; color: #fff; font-weight: 700; font-size: 1.2rem;
+    flex-shrink: 0;
+}
+.brand-icon {
+    font-size: 1.3rem; background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 8px; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+.nav-brand span {
+    background: linear-gradient(135deg, #a5b4fc, #c4b5fd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.nav-links {
+    display: flex; align-items: center; gap: 0.15rem;
+}
+.nav-link {
+    color: rgba(255, 255, 255, 0.7); text-decoration: none;
+    padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.88rem;
+    font-weight: 500; transition: all 0.2s ease;
+    display: flex; align-items: center; gap: 0.35rem;
+    background: none; border: none; cursor: pointer; font-family: inherit;
+    white-space: nowrap;
+}
+.nav-link:hover { color: #fff; background: rgba(99, 102, 241, 0.15); }
+
+/* ── Dropdown ── */
+.nav-dropdown { position: relative; }
+
+.dd-arrow {
+    transition: transform 0.25s ease;
+    flex-shrink: 0; opacity: 0.7;
+}
+.nav-dropdown.open .dd-arrow { transform: rotate(180deg); }
+
+.dropdown-panel {
+    display: none;
+    position: absolute; top: calc(100% + 10px); left: 0;
+    min-width: 200px;
+    background: rgba(12, 12, 28, 0.98);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 12px; padding: 0.4rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    z-index: 10001;
+}
+.dropdown-panel.open {
+    display: block;
+    animation: ddFadeIn 0.2s ease both;
+}
+@keyframes ddFadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.dropdown-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 500;
+    transition: all 0.15s ease; white-space: nowrap;
+}
+.dropdown-item:hover {
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+    transform: translateX(3px);
+}
+
+/* ── Logout button ── */
+.nav-logout-btn {
+    margin-left: 0.6rem; padding: 0.45rem 1.1rem;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff !important; border-radius: 8px; font-size: 0.875rem;
+    font-weight: 600; text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+    white-space: nowrap;
+}
+.nav-logout-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55);
+}
+
+/* ── Hamburger ── */
+.nav-toggler {
+    display: none; flex-direction: column; justify-content: center; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 6px;
+    border-radius: 8px; transition: background 0.2s;
+}
+.nav-toggler:hover { background: rgba(99, 102, 241, 0.15); }
+.nav-toggler span {
+    display: block; width: 22px; height: 2px;
+    background: #fff; border-radius: 2px;
+    transition: all 0.3s ease; transform-origin: center;
+}
+.nav-toggler.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggler.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggler.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+    .nav-toggler { display: flex; }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        position: absolute;
+        top: 65px; left: -1.5rem; right: -1.5rem;
+        background: rgba(8, 8, 22, 0.99);
+        padding: 1rem 1.25rem 1.5rem;
+        border-bottom: 1px solid rgba(99, 102, 241, 0.25);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .nav-links.open { display: flex; }
+
+    .nav-link { justify-content: space-between; width: 100%; padding: 0.65rem 0.9rem; }
+
+    .nav-dropdown { width: 100%; }
+    .dd-btn { width: 100%; }
+
+    .dropdown-panel {
+        position: static;
+        display: none;
+        border: none;
+        background: rgba(99, 102, 241, 0.07);
+        border-radius: 10px;
+        margin: 0.25rem 0 0.25rem 0.5rem;
+        padding: 0.3rem;
+        box-shadow: none;
+        backdrop-filter: none;
+        animation: none !important;
+    }
+    .dropdown-panel.open { display: block; }
+
+    .dropdown-item { padding: 0.55rem 0.85rem; font-size: 0.875rem; }
+    .dropdown-item:hover { transform: none; }
+
+    .nav-logout-btn {
+        display: block; text-align: center; margin-left: 0; margin-top: 0.5rem;
+        padding: 0.75rem; font-size: 0.9rem;
+    }
+}
+</style>
+
+<script>
+(function () {
+    var nav       = document.getElementById('mainNav');
+    var toggler   = document.getElementById('navToggler');
+    var navLinks  = document.getElementById('navLinks');
+    var ddBtns    = document.querySelectorAll('.dd-btn');
+
+    /* ── Scroll effect ── */
+    window.addEventListener('scroll', function () {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* ── Mobile hamburger ── */
+    toggler.addEventListener('click', function () {
+        var isOpen = navLinks.classList.toggle('open');
+        toggler.classList.toggle('open', isOpen);
+        toggler.setAttribute('aria-expanded', isOpen);
+    });
+
+    /* ── Dropdown logic ── */
+    function closeAll(except) {
+        document.querySelectorAll('.nav-dropdown').forEach(function (dd) {
+            if (dd === except) return;
+            dd.classList.remove('open');
+            var panel = dd.querySelector('.dropdown-panel');
+            var btn   = dd.querySelector('.dd-btn');
+            if (panel) panel.classList.remove('open');
+            if (btn)   btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    ddBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var ddWrap = btn.closest('.nav-dropdown');
+            var panel  = ddWrap.querySelector('.dropdown-panel');
+            var isOpen = ddWrap.classList.contains('open');
+
+            closeAll(isOpen ? null : ddWrap);   // close others
+            ddWrap.classList.toggle('open', !isOpen);
+            panel.classList.toggle('open', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+    });
+
+    /* ── Close when clicking outside ── */
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.nav-dropdown')) closeAll(null);
+    });
+
+    /* ── Close when pressing Escape ── */
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAll(null);
+    });
+})();
+</script>

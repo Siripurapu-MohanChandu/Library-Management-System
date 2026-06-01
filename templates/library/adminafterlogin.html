@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Admin Dashboard - Library Management System">
+<title>Admin Dashboard · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 50% at 20% 20%, rgba(99,102,241,0.12) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,92,246,0.1) 0%, transparent 60%); }
+.page-wrap { padding: 6.5rem 1.5rem 3rem; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.dashboard-header { margin-bottom: 2.5rem; }
+.dashboard-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.25);
+    padding: 0.3rem 0.8rem; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 600; color: #a5b4fc;
+    margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.dashboard-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800;
+    letter-spacing: -0.03em; margin-bottom: 0.5rem;
+}
+.dashboard-sub { color: rgba(255,255,255,0.5); font-size: 0.95rem; }
+
+/* Action Cards Grid */
+.action-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem; margin-bottom: 2.5rem;
+}
+.action-card {
+    position: relative; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 20px;
+    padding: 1.75rem 1.5rem; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden;
+}
+.action-card::after {
+    content: ''; position: absolute; inset: 0; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08));
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.action-card:hover {
+    border-color: rgba(99,102,241,0.4); transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(99,102,241,0.18), 0 0 0 1px rgba(99,102,241,0.2);
+}
+.action-card:hover::after { opacity: 1; }
+.action-icon {
+    font-size: 1.5rem; width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1; transition: all 0.3s ease;
+}
+.action-card:hover .action-icon { background: rgba(99,102,241,0.25); transform: scale(1.08); }
+.action-label { font-size: 1rem; font-weight: 700; position: relative; z-index: 1; }
+.action-arrow {
+    position: relative; z-index: 1; font-size: 0.8rem;
+    color: rgba(255,255,255,0.35); margin-top: auto;
+    transition: all 0.25s ease;
+}
+.action-card:hover .action-arrow { color: #a5b4fc; transform: translateX(4px); }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbaradmin.html" %}
+<div class="page-wrap">
+    <div class="dashboard-header">
+        <div class="dashboard-badge">🛡️ Admin Panel</div>
+        <h1 class="dashboard-title">Welcome to Library Admin</h1>
+        <p class="dashboard-sub">Manage books, students, and issuances from your dashboard.</p>
+    </div>
+
+    <div class="action-grid">
+        <a href="addbook" class="action-card" id="add-book-card">
+            <div class="action-icon">➕</div>
+            <div class="action-label">Add Book</div>
+            <div class="action-arrow">→ Add to catalog</div>
+        </a>
+        <a href="viewbook" class="action-card" id="view-book-card">
+            <div class="action-icon">📖</div>
+            <div class="action-label">View Books</div>
+            <div class="action-arrow">→ Browse catalog</div>
+        </a>
+        <a href="issuebook" class="action-card" id="issue-book-card">
+            <div class="action-icon">📤</div>
+            <div class="action-label">Issue Book</div>
+            <div class="action-arrow">→ Issue to student</div>
+        </a>
+        <a href="viewissuedbook" class="action-card" id="view-issued-card">
+            <div class="action-icon">📋</div>
+            <div class="action-label">Issued Books</div>
+            <div class="action-arrow">→ View all issues</div>
+        </a>
+        <a href="viewstudent" class="action-card" id="view-student-card">
+            <div class="action-icon">👥</div>
+            <div class="action-label">Students</div>
+            <div class="action-arrow">→ View registry</div>
+        </a>
+    </div>
+</div>
+</body>
+</html>

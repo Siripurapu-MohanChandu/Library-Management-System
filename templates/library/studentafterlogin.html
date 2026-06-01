@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Student Dashboard - Library Management System">
+<title>Student Dashboard · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 50% at 60% 30%, rgba(99,102,241,0.12) 0%, transparent 60%); }
+.page-wrap { padding: 6.5rem 1.5rem 3rem; max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+.welcome-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 2.5rem; margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.welcome-avatar {
+    width: 72px; height: 72px; flex-shrink: 0; border-radius: 20px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; box-shadow: 0 8px 30px rgba(99,102,241,0.4);
+}
+.welcome-text h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.4rem; }
+.welcome-name { background: linear-gradient(135deg, #a5b4fc, #c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.welcome-text p { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+
+.action-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 400px; animation: fadeUp 0.5s 0.15s ease both; }
+.action-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 1.5rem 1.75rem; text-decoration: none; color: inherit;
+    display: flex; align-items: center; gap: 1rem;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.action-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-3px); box-shadow: 0 20px 50px rgba(99,102,241,0.15); }
+.action-icon { font-size: 1.5rem; width: 48px; height: 48px; border-radius: 12px; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s ease; }
+.action-card:hover .action-icon { background: rgba(99,102,241,0.2); transform: scale(1.08); }
+.action-info { flex: 1; }
+.action-label { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.action-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+.action-arrow { color: rgba(255,255,255,0.3); transition: all 0.25s ease; font-size: 1.1rem; }
+.action-card:hover .action-arrow { color: #a5b4fc; transform: translateX(4px); }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbarstudent.html" %}
+<div class="page-wrap">
+    <div class="welcome-card">
+        <div class="welcome-avatar">🎓</div>
+        <div class="welcome-text">
+            <h1>Hello, <span class="welcome-name">{{ user.first_name }}!</span></h1>
+            <p>Welcome to your Library Management portal.</p>
+        </div>
+    </div>
+
+    <div class="action-grid">
+        <a href="viewissuedbookbystudent" class="action-card" id="view-issued-btn">
+            <div class="action-icon">📋</div>
+            <div class="action-info">
+                <div class="action-label">My Issued Books</div>
+                <div class="action-desc">View books issued to you, due dates, and fines</div>
+            </div>
+            <div class="action-arrow">→</div>
+        </a>
+    </div>
+</div>
+</body>
+</html>

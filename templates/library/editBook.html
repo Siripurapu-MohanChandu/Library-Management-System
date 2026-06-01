@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Edit Book - Library Management System">
+<title>Edit Book · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 50% at 70% 30%, rgba(99,102,241,0.14) 0%, transparent 60%); }
+.page-wrap { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 6.5rem 1.5rem 3rem; position: relative; z-index: 1; }
+.form-container { width: 100%; max-width: 520px; }
+.page-back { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; margin-bottom: 1rem; transition: color 0.2s; }
+.page-back:hover { color: #a5b4fc; }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.3rem; }
+.page-sub { color: rgba(255,255,255,0.45); font-size: 0.875rem; margin-bottom: 2rem; }
+.form-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 2rem; box-shadow: 0 30px 80px rgba(0,0,0,0.4); animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 0.75rem 1rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #e2e8f0; font-size: 0.9rem; font-family: 'Inter', sans-serif; transition: all 0.25s ease; outline: none; }
+input:focus, select:focus, textarea:focus { border-color: rgba(99,102,241,0.6); background: rgba(99,102,241,0.08); box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+.submit-btn { width: 100%; padding: 0.85rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 20px rgba(99,102,241,0.4); margin-top: 0.25rem; font-family: 'Inter', sans-serif; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.5); }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbaradmin.html" %}
+<div class="page-wrap">
+    <div class="form-container">
+        <a href="viewbook" class="page-back">← Back to Books</a>
+        <h1 class="page-title">✏️ Edit Book</h1>
+        <p class="page-sub">Update the details of this book in the catalog.</p>
+        <div class="form-card">
+            <form action="updateBook" method="get">
+                <input type="hidden" name="id" value="{{ book.id }}">
+                <div class="form-group">
+                    <label for="book-name">Book Name</label>
+                    <input type="text" id="book-name" name="name" value="{{ book.name }}" placeholder="Book title" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-author">Author</label>
+                    <input type="text" id="book-author" name="author" value="{{ book.author }}" placeholder="Author name" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-cat">Category</label>
+                    <input type="text" id="book-cat" name="cat" value="{{ book.category }}" placeholder="Category" required>
+                </div>
+                <button type="submit" class="submit-btn" id="edit-book-submit">Update Book</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

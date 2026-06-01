@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Book Catalog - Library Management System">
+<title>View Books · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 50% at 50% 10%, rgba(99,102,241,0.1) 0%, transparent 60%); }
+.page-wrap { padding: 6.5rem 1.5rem 3rem; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.page-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.page-title-group {}
+.page-back { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.page-back:hover { color: #a5b4fc; }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+.page-count { color: rgba(255,255,255,0.45); font-size: 0.875rem; margin-top: 0.25rem; }
+.add-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.25rem; background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff; border-radius: 10px; font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(99,102,241,0.35);
+}
+.add-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+
+/* Table */
+.table-wrap {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; overflow: hidden; animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead { background: rgba(99,102,241,0.12); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.data-table th {
+    padding: 1rem 1.25rem; font-size: 0.75rem; font-weight: 700;
+    color: rgba(255,255,255,0.6); text-transform: uppercase;
+    letter-spacing: 0.08em; text-align: left;
+}
+.data-table td {
+    padding: 0.9rem 1.25rem; font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.85);
+    transition: background 0.2s;
+}
+.data-table tbody tr:hover { background: rgba(99,102,241,0.06); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.action-link {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.78rem;
+    font-weight: 600; text-decoration: none; transition: all 0.2s;
+}
+.action-link.edit { background: rgba(99,102,241,0.12); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.2); }
+.action-link.edit:hover { background: rgba(99,102,241,0.25); }
+.action-link.delete { background: rgba(239,68,68,0.08); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+.action-link.delete:hover { background: rgba(239,68,68,0.2); }
+.actions-cell { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.empty-state {
+    padding: 4rem 2rem; text-align: center;
+    color: rgba(255,255,255,0.35);
+}
+.empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-state p { font-size: 1rem; margin-bottom: 1.25rem; }
+.empty-cta { display: inline-flex; padding: 0.65rem 1.5rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border-radius: 10px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+.empty-cta:hover { transform: translateY(-2px); }
+
+/* Responsive table */
+@media(max-width: 700px) {
+    .data-table thead { display: none; }
+    .data-table td { display: block; padding: 0.5rem 1rem; border: none; }
+    .data-table td:first-child { padding-top: 1rem; }
+    .data-table td:last-child { padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .data-table td::before { content: attr(data-label); display: block; font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbaradmin.html" %}
+<div class="page-wrap">
+    <div class="page-header">
+        <div class="page-title-group">
+            <a href="adminafterlogin" class="page-back">← Dashboard</a>
+            <h1 class="page-title">📖 Book Catalog</h1>
+            <p class="page-count">All available books in the library</p>
+        </div>
+        <a href="addbook" class="add-btn" id="add-book-btn">+ Add Book</a>
+    </div>
+
+    {% if books %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Book Name</th>
+                    <th>ISBN</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td data-label="Book Name">{{ book.name }}</td>
+                    <td data-label="ISBN"><code style="background:rgba(255,255,255,0.07);padding:0.2rem 0.5rem;border-radius:4px;font-size:0.8rem;">{{ book.isbn }}</code></td>
+                    <td data-label="Author">{{ book.author }}</td>
+                    <td data-label="Category"><span style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:5px;padding:0.2rem 0.6rem;font-size:0.78rem;color:#a5b4fc;">{{ book.category }}</span></td>
+                    <td data-label="Actions">
+                        <div class="actions-cell">
+                            <a href="editBook?bid={{ book.id }}" class="action-link edit">✏️ Edit</a>
+                            <a href="deleteBook?bid={{ book.id }}" class="action-link delete">🗑️ Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="table-wrap">
+        <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <p>No books in the catalog yet.</p>
+            <a href="addbook" class="empty-cta">Add First Book</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

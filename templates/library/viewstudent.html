@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Student Registry - Library Management System">
+<title>Students · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 50% at 50% 10%, rgba(99,102,241,0.1) 0%, transparent 60%); }
+.page-wrap { padding: 6.5rem 1.5rem 3rem; max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.page-back { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.page-back:hover { color: #a5b4fc; }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+.page-sub { color: rgba(255,255,255,0.45); font-size: 0.875rem; margin-top: 0.25rem; }
+.table-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead { background: rgba(99,102,241,0.12); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.data-table th { padding: 1rem 1.25rem; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; text-align: left; }
+.data-table td { padding: 0.9rem 1.25rem; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); }
+.data-table tbody tr:hover { background: rgba(99,102,241,0.06); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.student-name { font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+.student-avatar { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, rgba(99,102,241,0.3), rgba(139,92,246,0.3)); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; color: #a5b4fc; flex-shrink: 0; }
+.branch-badge { display: inline-flex; padding: 0.2rem 0.65rem; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); border-radius: 6px; color: #a5b4fc; font-size: 0.78rem; font-weight: 600; }
+.enrollment-code { font-family: 'Courier New', monospace; font-size: 0.82rem; background: rgba(255,255,255,0.07); padding: 0.2rem 0.5rem; border-radius: 4px; }
+.empty-state { padding: 4rem 2rem; text-align: center; color: rgba(255,255,255,0.35); }
+.empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbaradmin.html" %}
+<div class="page-wrap">
+    <div class="page-header">
+        <div>
+            <a href="adminafterlogin" class="page-back">← Dashboard</a>
+            <h1 class="page-title">👥 Student Registry</h1>
+            <p class="page-sub">All students registered in the library system</p>
+        </div>
+    </div>
+
+    {% if students %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Enrollment No.</th>
+                    <th>Branch</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>
+                        <div class="student-name">
+                            <div class="student-avatar">{{ s.get_name|first|upper }}</div>
+                            {{ s.get_name }}
+                        </div>
+                    </td>
+                    <td><span class="enrollment-code">{{ s.enrollment }}</span></td>
+                    <td><span class="branch-badge">{{ s.branch }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="table-wrap">
+        <div class="empty-state">
+            <div class="empty-icon">👤</div>
+            <p>No students registered yet.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

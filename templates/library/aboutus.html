@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="About Us - Library Management System">
+<title>About Us · LibraryMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #07071a; color: #e2e8f0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+.bg-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 50% at 40% 30%, rgba(99,102,241,0.12) 0%, transparent 60%); }
+.page-wrap { padding: 7rem 1.5rem 4rem; max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+.about-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.25); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; color: #a5b4fc; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.about-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1.5rem; line-height: 1.1; }
+.about-title span { background: linear-gradient(135deg, #a5b4fc, #c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.about-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 2rem; margin-bottom: 1.25rem; animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.about-card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.about-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.75; }
+.features-list { list-style: none; margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.features-list li { display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.65); font-size: 0.875rem; }
+.features-list li::before { content: '✦'; color: #a5b4fc; font-size: 0.6rem; flex-shrink: 0; }
+@media(max-width:500px) { .features-list { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+{% include "library/navbar.html" %}
+<div class="page-wrap">
+    <div class="about-badge">ℹ️ About</div>
+    <h1 class="about-title">About <span>LibraryMS</span></h1>
+
+    <div class="about-card">
+        <h2>📚 What is LibraryMS?</h2>
+        <p>LibraryMS is a modern, digital Library Management System designed to streamline how libraries manage their books, students, and issuance records. Our system replaces manual record-keeping with a clean, intuitive digital experience.</p>
+    </div>
+
+    <div class="about-card" style="animation-delay: 0.1s;">
+        <h2>⚡ Key Features</h2>
+        <ul class="features-list">
+            <li>Book Catalog Management</li>
+            <li>Student Registration</li>
+            <li>Book Issuance Tracking</li>
+            <li>Return Management</li>
+            <li>Fine Calculation</li>
+            <li>Role-based Access</li>
+            <li>Admin Dashboard</li>
+            <li>Student Portal</li>
+        </ul>
+    </div>
+
+    <div class="about-card" style="animation-delay: 0.2s;">
+        <h2>🎯 Our Mission</h2>
+        <p>We aim to make library management effortless for both administrators and students. By digitizing the entire process from adding books to tracking issues and calculating fines, we help libraries operate more efficiently and transparently.</p>
+    </div>
+</div>
+</body>
+</html>
